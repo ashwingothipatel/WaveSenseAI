@@ -63,3 +63,26 @@ def find_intersection(ray: Ray, wall: WallSegment):
         p.y + t * r.y
     )
     return None
+def perpendicular(v: Vector):
+    return Vector(
+        -v.y,
+        v.x
+    )
+def wall_normal(wall : WallSegment):
+    wall_vector = subtract(
+        wall.end,
+        wall.start
+    )
+    return normalize(
+        perpendicular(wall_vector)
+    )
+def reflect(direction: Vector, normal: Vector):
+    projection = dot(direction, normal)
+    return normalize(
+        Vector(
+            direction.x - 2 *
+            projection * normal.x,
+            direction.y - 2 *
+            projection * normal.y
+        )
+    )

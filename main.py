@@ -3,6 +3,8 @@ from objects.wall import Wall
 from objects.human import Human
 from objects.transmitter import Transmitter
 from objects.receiver import Receiver
+from core.engine import WaveEngine
+from core.geometry import *
 
 world = World()
 
@@ -20,3 +22,15 @@ world.add_object(tx1)
 world.add_object(rx1)
 
 world.show_world()
+
+ray = tx1.emit_ray(
+    Vector(1,0)
+    )
+engine = WaveEngine(world)
+ray = Ray(
+    origin=Point(tx1.x, tx1.y),
+    direction=normalize(
+        Vector(1,0)
+    )
+)
+engine.trace(ray)

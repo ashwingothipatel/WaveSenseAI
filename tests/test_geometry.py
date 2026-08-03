@@ -23,3 +23,17 @@ wall = WallSegment(
 hit = find_intersection(ray, wall)
 print(hit)
 
+wall = WallSegment(
+    Point(6,0),
+    Point(6,5)
+)
+normal = wall_normal(wall)
+incoming = normalize(
+    Vector(1,0)
+)
+reflected = reflect(
+    incoming,
+    normal
+)
+print(normal)
+print(reflected)
