@@ -2,30 +2,64 @@ from dataclasses import dataclass
 import math
 
 @dataclass
-class point:
+class Point:
     x: float
     y: float
 
 @dataclass
-class vector:
+class Vector:
     x: float
     y: float 
 
-def subtract(p1: point, p2: point):
-    return vector(
+def subtract(p1: Point, p2: Point):
+    return Vector(
         p1.x - p2.x,
         p1.y - p2.y
     )
 
-def dot(a: vector, b:vector):
+def dot(a: Vector, b:Vector):
     return a.x*b.x + a.y*b.y
 
-def magnitude(v: vector):
+def magnitude(v: Vector):
     return math.sqrt(v.x**2 + v.y**2)
 
-def normalize(v: vector):
+def normalize(v: Vector):
     mag = magnitude(v)
-    return vector(
+    return Vector(
         v.x/mag,
         v.y/mag
     )
+
+@dataclass
+class Ray:
+    origin: Point
+    direction: Vector
+
+@dataclass
+class WallSegment:
+    start: Point
+    end: Point
+
+def cross(a: Vector, b: Vector):
+    return a.x * b.y - a.y * b.x
+
+def find_intersection(ray: Ray, wall: WallSegment):
+    p = ray.origin
+    r = ray.direction
+    q = wall.start
+    s = subtract(wall.end,wall.start)
+
+    denominator = cross(r, s)
+    if denominator == 0:
+     return None
+
+    qp = subtract(q, p)
+    t = cross(qp, s) / denominator
+    u = cross(qp, r) / denominator
+
+    if t >= 0 and 0 <= u <= 1:
+     return Point(
+        p.x + t * r.x,
+        p.y + t * r.y
+    )
+    return None
