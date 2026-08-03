@@ -1,9 +1,12 @@
-from world import World
-from objects import *
+from core.world import World
+from objects.wall import Wall
+from objects.human import Human
+from objects.transmitter import Transmitter
+from objects.receiver import Receiver
 
 world = World()
 
-wall1 = Wall("Wall-001",0,0,10,0,"concrete")
+wall1 = Wall("Wall-001",0,0,10,0,"Concrete")
 
 human1 = Human("Human-001",5,4)
 
