@@ -1,4 +1,4 @@
-class physicalobjects:
+class Physicalobjects:
     def __init__(self, object_id, x, y, shape, material):
         self.object_id = object_id
         self.x = x
@@ -6,22 +6,22 @@ class physicalobjects:
         self.shape = shape
         self.material = material
 
-class wall(physicalobjects):
+class Wall(Physicalobjects):
     def __init__(self, object_id, x1, y1, x2, y2, material):
         super().__init__(object_id, x1, y1, "line", material)
         self.x2 = x2
         self.y2 = y2
 
-class human(physicalobjects):
+class Human(Physicalobjects):
     def __init__(self, object_id, x, y):
         super().__init__(object_id, x, y, "ellipse", "human tissue")
 
-class transmitter(physicalobjects):
+class Transmitter(Physicalobjects):
     def __init__(self, object_id, x, y, frequency):
         super().__init__(object_id, x, y, "point", "metal")   
         self.frequency = frequency        
 
-class receiver(physicalobjects):
+class Receiver(Physicalobjects):
     def __init__(self, object_id, x, y):
         super().__init__(object_id, x, y, "point", "metal")
 

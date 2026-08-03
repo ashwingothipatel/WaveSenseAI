@@ -1,5 +1,5 @@
 from objects import *
-class world:
+class World:
     def __init__(self):
         self.objects = []
     def add_object(self, obj):
@@ -9,4 +9,4 @@ class world:
 
         for obj in self.objects:
             print(
-                f"{obj.object_id} | position ({obj.x}, {obj.y}) | shape:{obj.shape} | material:{obj.material}")
+                f"{obj.object_id} | Position ({obj.x}, {obj.y}) | Shape:{obj.shape} | Material:{obj.material}")
